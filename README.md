@@ -19,7 +19,7 @@ Swap USDC and EURC at transparent rates with deterministic sub-second settlement
 - **Network**: Arc Network (EVM-compatible Layer 1)
 - **Token**: USDC as native gas
 - **Frontend**: Vanilla HTML/CSS/JS
-- **Deployment**: Render
+- **Deployment**: Vercel (static site)
 
 ## Getting Started
 
@@ -35,21 +35,14 @@ cd arcfx
 npx serve .
 ```
 
-### Deploy to Render
+### Deploy to Vercel
 
-1. Connect your GitHub repository to Render
-2. Set build command: `empty` (static site)
-3. Set publish directory: `/`
-4. Deploy
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/rate` | Get current USDC/EURC rate |
-| POST | `/api/swap` | Execute swap transaction |
-| GET | `/api/subscriptions` | List active subscriptions |
-| POST | `/api/subscriptions` | Create subscription |
+1. Go to https://vercel.com
+2. Import GitHub: `wabrent/arcfx`
+3. Framework Preset: `Other`
+4. Build Command: `(leave empty)`
+5. Output Directory: `/`
+6. Deploy
 
 ## Architecture
 
