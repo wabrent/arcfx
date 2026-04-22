@@ -1,0 +1,322 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--c1:#0f0f0f;--c2:#1a1a1a;--c3:#242424;--accent:#00e5a0;--accent2:#6B8BFF;--muted:#888;--border:rgba(255,255,255,0.08);--text:#f0f0f0;--text2:#aaa}
+body{background:var(--c1);color:var(--text);font-family:var(--font-sans,'Inter',sans-serif);font-size:15px;line-height:1.6}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:rgba(15,15,15,0.92);backdrop-filter:blur(12px);z-index:100}
+.logo{font-size:17px;font-weight:500;letter-spacing:-0.3px;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-btn{background:var(--accent);color:#000;border:none;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.nav-btn:hover{opacity:0.85}
+.hero{padding:5rem 2rem 4rem;max-width:780px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,160,0.08);border:0.5px solid rgba(0,229,160,0.25);color:var(--accent);font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:2rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-size:clamp(32px,6vw,56px);font-weight:500;line-height:1.1;letter-spacing:-1.5px;margin-bottom:1.2rem}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{color:var(--text2);font-size:16px;max-width:520px;margin:0 auto 2.5rem}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#000;border:none;padding:12px 28px;border-radius:24px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-primary:hover{opacity:0.85;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:0.5px solid rgba(255,255,255,0.2);padding:12px 28px;border-radius:24px;font-size:14px;cursor:pointer;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.04)}
+.stats{display:flex;gap:2rem;justify-content:center;margin-top:3rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:22px;font-weight:500;letter-spacing:-0.5px}
+.stat-label{font-size:12px;color:var(--text2);margin-top:2px}
+.section{padding:3.5rem 2rem;max-width:900px;margin:0 auto}
+.section-tag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:1rem}
+.section-title{font-size:28px;font-weight:500;letter-spacing:-0.8px;margin-bottom:0.5rem}
+.section-sub{color:var(--text2);font-size:15px;margin-bottom:2.5rem}
+.divider{height:0.5px;background:var(--border);margin:0 2rem}
+.swap-card{background:var(--c2);border:0.5px solid var(--border);border-radius:20px;padding:2rem;max-width:440px;margin:0 auto}
+.swap-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.8rem}
+.token-row{background:var(--c3);border-radius:14px;padding:1rem 1.2rem;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.token-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.usdc-icon{background:rgba(39,117,202,0.2);color:#4B8FE2;border:0.5px solid rgba(39,117,202,0.3)}
+.eurc-icon{background:rgba(0,100,200,0.15);color:#6B9EF5;border:0.5px solid rgba(0,100,200,0.25)}
+.token-info{flex:1}
+.token-name{font-size:14px;font-weight:500}
+.token-chain{font-size:11px;color:var(--text2)}
+.token-amount{display:flex;flex-direction:column;align-items:flex-end}
+.amount-input{background:transparent;border:none;font-size:22px;font-weight:500;color:var(--text);width:110px;text-align:right;outline:none;font-family:inherit}
+.amount-usd{font-size:11px;color:var(--text2);margin-top:2px}
+.swap-divider{display:flex;align-items:center;justify-content:center;margin:4px 0}
+.swap-arrow{width:32px;height:32px;background:var(--c2);border:0.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--text2)}
+.swap-arrow:hover{background:rgba(0,229,160,0.1);border-color:rgba(0,229,160,0.3);color:var(--accent)}
+.rate-bar{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);padding:0.8rem 0;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);margin:1rem 0}
+.rate-val{color:var(--text)}
+.swap-btn{width:100%;background:var(--accent);color:#000;border:none;padding:14px;border-radius:14px;font-size:15px;font-weight:500;cursor:pointer;transition:all .2s;margin-top:1rem}
+.swap-btn:hover{opacity:0.85}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:16px;overflow:hidden}
+.feature{background:var(--c1);padding:1.5rem;transition:background .2s}
+.feature:hover{background:var(--c2)}
+.feature-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:15px}
+.feature-title{font-size:14px;font-weight:500;margin-bottom:6px}
+.feature-desc{font-size:13px;color:var(--text2);line-height:1.5}
+.sub-card{background:var(--c2);border:0.5px solid var(--border);border-radius:16px;padding:1.5rem;transition:border-color .2s;cursor:pointer}
+.sub-card:hover{border-color:rgba(255,255,255,0.15)}
+.sub-card.featured{border-color:rgba(0,229,160,0.4)}
+.sub-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.sub-badge{font-size:10px;background:rgba(0,229,160,0.12);color:var(--accent);border:0.5px solid rgba(0,229,160,0.3);padding:3px 10px;border-radius:10px}
+.sub-price{font-size:28px;font-weight:500;letter-spacing:-0.8px;margin-bottom:4px}
+.sub-price span{font-size:13px;color:var(--text2);font-weight:400}
+.sub-desc{font-size:13px;color:var(--text2);margin-bottom:1.2rem}
+.sub-features{list-style:none;display:flex;flex-direction:column;gap:8px}
+.sub-features li{font-size:13px;display:flex;align-items:center;gap:8px;color:var(--text2)}
+.sub-features li::before{content:'';width:14px;height:14px;border-radius:50%;background:rgba(0,229,160,0.15);border:0.5px solid rgba(0,229,160,0.4);flex-shrink:0}
+.sub-features li.active{color:var(--text)}
+.sub-features li.active::before{background:rgba(0,229,160,0.25);border-color:var(--accent)}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.chain-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(107,139,255,0.08);border:0.5px solid rgba(107,139,255,0.2);color:var(--accent2);font-size:12px;padding:6px 14px;border-radius:20px;margin:4px}
+.chain-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2)}
+.footer{border-top:0.5px solid var(--border);padding:2rem;text-align:center;color:var(--text2);font-size:13px}
+.ticker{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding:1rem 2rem;background:var(--c2);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.tick-item{display:flex;align-items:center;gap:8px;font-size:13px}
+.tick-pair{font-weight:500;font-size:12px}
+.tick-price{color:var(--text)}
+.tick-change{font-size:11px;padding:2px 7px;border-radius:8px}
+.up{background:rgba(0,229,160,0.12);color:var(--accent)}
+.down{background:rgba(255,80,80,0.12);color:#ff6b6b}
+</style>
+
+<nav class="nav">
+  <span class="logo">arc<span>fx</span></span>
+  <ul class="nav-links">
+    <li><a href="#">Exchange</a></li>
+    <li><a href="#">Subscribe</a></li>
+    <li><a href="#">Docs</a></li>
+    <li><a href="#">Analytics</a></li>
+  </ul>
+  <button class="nav-btn">Connect wallet</button>
+</nav>
+
+<div class="ticker">
+  <div class="tick-item"><span class="tick-pair">USDC/EURC</span><span class="tick-price">0.9247</span><span class="tick-change up">+0.12%</span></div>
+  <div class="tick-item"><span class="tick-pair">EURC/USDC</span><span class="tick-price">1.0814</span><span class="tick-change up">+0.08%</span></div>
+  <div class="tick-item"><span class="tick-pair">Settlement</span><span class="tick-price">&lt;0.4s</span><span class="tick-change up">live</span></div>
+  <div class="tick-item"><span class="tick-pair">Gas fee</span><span class="tick-price">~$0.01</span><span class="tick-change up">USDC</span></div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge"><div class="dot"></div> Built on Arc Network · Mainnet beta</div>
+  <h1>Instant stablecoin <em>FX</em> for the onchain economy</h1>
+  <p class="hero-sub">Swap USDC ↔ EURC at transparent rates with deterministic sub-second settlement. No slippage surprises. No hidden fees.</p>
+  <div class="hero-actions">
+    <button class="btn-primary">Start swapping</button>
+    <button class="btn-ghost">View live rates</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" style="color:var(--accent)">$2.4B</div><div class="stat-label">Volume (30d)</div></div>
+    <div class="stat"><div class="stat-num">0.38s</div><div class="stat-label">Avg settlement</div></div>
+    <div class="stat"><div class="stat-num">$0.01</div><div class="stat-label">Flat fee / tx</div></div>
+    <div class="stat"><div class="stat-num">99.99%</div><div class="stat-label">Uptime</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div style="text-align:center;margin-bottom:2rem">
+    <div class="section-tag">Exchange</div>
+    <div class="section-title">Swap in one click</div>
+    <div class="section-sub">Rate locked at execution — no front-running, no MEV</div>
+  </div>
+  <div class="swap-card">
+    <div class="swap-label">You pay</div>
+    <div class="token-row">
+      <div class="token-icon usdc-icon">$</div>
+      <div class="token-info">
+        <div class="token-name">USDC</div>
+        <div class="token-chain">Arc Network</div>
+      </div>
+      <div class="token-amount">
+        <input class="amount-input" id="amtIn" type="number" value="1000" min="0" step="1">
+        <div class="amount-usd" id="usdIn">= $1,000.00</div>
+      </div>
+    </div>
+    <div class="swap-divider">
+      <button class="swap-arrow" id="swapBtn" title="Flip direction">⇅</button>
+    </div>
+    <div class="swap-label">You receive</div>
+    <div class="token-row">
+      <div class="token-icon eurc-icon">€</div>
+      <div class="token-info">
+        <div class="token-name">EURC</div>
+        <div class="token-chain">Arc Network</div>
+      </div>
+      <div class="token-amount">
+        <input class="amount-input" id="amtOut" type="number" step="0.01" readonly style="cursor:default">
+        <div class="amount-usd" id="eurOut">≈ €924.70</div>
+      </div>
+    </div>
+    <div class="rate-bar">
+      <span>Rate</span><span class="rate-val" id="rateLabel">1 USDC = 0.9247 EURC</span>
+    </div>
+    <div class="rate-bar" style="border-top:none">
+      <span>Protocol fee</span><span class="rate-val">0.05% · ~$0.50</span>
+    </div>
+    <div class="rate-bar" style="border-top:none">
+      <span>Network fee</span><span class="rate-val">$0.01 USDC</span>
+    </div>
+    <button class="swap-btn" id="execBtn">Preview swap</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="section-tag">Features</div>
+  <div class="section-title">Why ArcFX</div>
+  <div class="section-sub">Designed for businesses, traders, and AI agents</div>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon" style="background:rgba(0,229,160,0.1)">⚡</div>
+      <div class="feature-title">Deterministic finality</div>
+      <div class="feature-desc">Transactions settle in under 400ms. No reorgs, no uncertainty. Your rate is your rate.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon" style="background:rgba(107,139,255,0.1)">$</div>
+      <div class="feature-title">Stable gas in USDC</div>
+      <div class="feature-desc">No native token needed. Fees are always ~$0.01 regardless of market conditions.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon" style="background:rgba(0,229,160,0.1)">⛓</div>
+      <div class="feature-title">EVM compatible</div>
+      <div class="feature-desc">Integrate with Hardhat, Viem, ethers.js. Works with your existing Ethereum stack.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon" style="background:rgba(255,160,60,0.1)">⊕</div>
+      <div class="feature-title">Opt-in privacy</div>
+      <div class="feature-desc">Confidential transfers for regulated flows with selective disclosure to counterparties.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon" style="background:rgba(107,139,255,0.1)">⬡</div>
+      <div class="feature-title">Agent-ready API</div>
+      <div class="feature-desc">MCP server support — let AI agents initiate and settle FX transactions autonomously.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon" style="background:rgba(0,229,160,0.1)">↻</div>
+      <div class="feature-title">Crosschain bridging</div>
+      <div class="feature-desc">Bridge USDC from Ethereum, Solana, and 12+ chains in one transaction via CCTP.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="section-tag">Subscriptions</div>
+  <div class="section-title">Recurring payments, on-chain</div>
+  <div class="section-sub">Smart contract–enforced subscriptions in USDC. No banks, no chargebacks, no delays.</div>
+  <div class="sub-grid">
+    <div class="sub-card">
+      <div class="sub-header"><span style="font-size:14px;font-weight:500">Starter</span></div>
+      <div class="sub-price">$0 <span>/ mo</span></div>
+      <div class="sub-desc">For individuals and hobbyists exploring onchain payments</div>
+      <ul class="sub-features">
+        <li class="active">Up to 5 active subs</li>
+        <li class="active">USDC only</li>
+        <li class="active">Basic dashboard</li>
+        <li>Custom intervals</li>
+        <li>Webhook callbacks</li>
+        <li>Multi-token</li>
+      </ul>
+    </div>
+    <div class="sub-card featured">
+      <div class="sub-header"><span style="font-size:14px;font-weight:500">Growth</span><span class="sub-badge">Most popular</span></div>
+      <div class="sub-price">$49 <span>/ mo in USDC</span></div>
+      <div class="sub-desc">For startups building subscription products on Arc</div>
+      <ul class="sub-features">
+        <li class="active">Unlimited subs</li>
+        <li class="active">USDC + EURC</li>
+        <li class="active">Advanced dashboard</li>
+        <li class="active">Custom intervals</li>
+        <li class="active">Webhook callbacks</li>
+        <li>Multi-token</li>
+      </ul>
+    </div>
+    <div class="sub-card">
+      <div class="sub-header"><span style="font-size:14px;font-weight:500">Enterprise</span></div>
+      <div class="sub-price">Custom</div>
+      <div class="sub-desc">For financial institutions and high-volume platforms</div>
+      <ul class="sub-features">
+        <li class="active">Unlimited subs</li>
+        <li class="active">USDC + EURC</li>
+        <li class="active">White-label UI</li>
+        <li class="active">Custom intervals</li>
+        <li class="active">Webhook callbacks</li>
+        <li class="active">Multi-token + FX</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem;text-align:center">
+    <div style="font-size:12px;color:var(--text2);margin-bottom:0.8rem">Compatible networks for crosschain subscriptions</div>
+    <div>
+      <span class="chain-badge"><span class="chain-dot"></span>Ethereum</span>
+      <span class="chain-badge"><span class="chain-dot"></span>Solana</span>
+      <span class="chain-badge"><span class="chain-dot"></span>Base</span>
+      <span class="chain-badge"><span class="chain-dot"></span>Polygon</span>
+      <span class="chain-badge"><span class="chain-dot"></span>Arbitrum</span>
+      <span class="chain-badge"><span class="chain-dot"></span>Arc Network</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Built on <strong>Arc Network</strong> · Powered by Circle CCTP · © 2026 ArcFX Protocol
+</div>
+
+<script>
+const RATE = 0.9247;
+let flipped = false;
+
+function calc(){
+  const v = parseFloat(document.getElementById('amtIn').value)||0;
+  const out = flipped ? (v/RATE) : (v*RATE);
+  document.getElementById('amtOut').value = out.toFixed(2);
+  if(!flipped){
+    document.getElementById('usdIn').textContent = '= $'+v.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('eurOut').textContent = '≈ €'+out.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('rateLabel').textContent = '1 USDC = '+RATE+' EURC';
+  } else {
+    document.getElementById('usdIn').textContent = '= €'+v.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('eurOut').textContent = '≈ $'+out.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('rateLabel').textContent = '1 EURC = '+(1/RATE).toFixed(4)+' USDC';
+  }
+}
+
+document.getElementById('amtIn').addEventListener('input', calc);
+document.getElementById('swapBtn').addEventListener('click', function(){
+  flipped = !flipped;
+  const inEl = document.getElementById('amtIn');
+  const outEl = document.getElementById('amtOut');
+  const usdc = document.querySelectorAll('.token-row')[0];
+  const eurc = document.querySelectorAll('.token-row')[1];
+  const iHtml = usdc.innerHTML;
+  usdc.innerHTML = eurc.innerHTML;
+  eurc.innerHTML = iHtml;
+  inEl.value = 1000;
+  calc();
+});
+document.getElementById('execBtn').addEventListener('click', function(){
+  this.textContent = 'Confirm in wallet...';
+  this.style.background = 'rgba(0,229,160,0.2)';
+  this.style.color = 'var(--accent)';
+  this.style.border = '0.5px solid rgba(0,229,160,0.4)';
+  setTimeout(()=>{
+    this.textContent = 'Swap executed · 0.38s';
+    this.style.background = 'rgba(0,229,160,0.15)';
+  }, 1800);
+  setTimeout(()=>{
+    this.textContent = 'Preview swap';
+    this.style.background = 'var(--accent)';
+    this.style.color = '#000';
+    this.style.border = 'none';
+  }, 4000);
+});
+calc();
+</script>
